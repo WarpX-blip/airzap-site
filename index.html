@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AirZap — Аксессуары для телефонов</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --ink:    #08101F;
+  --ink2:   #0D1A30;
+  --ink3:   #152340;
+  --blue:   #1A5CFF;
+  --blue2:  #4D84FF;
+  --line:   rgba(255,255,255,.08);
+  --line2:  rgba(255,255,255,.04);
+  --white:  #FFFFFF;
+  --dim:    rgba(255,255,255,.45);
+  --dim2:   rgba(255,255,255,.22);
+  --r: 10px;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--ink);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ──────── SCROLLBAR ──────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--ink2); }
+::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 4px; }
+
+/* ──────── HEADER ──────── */
+header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(8,16,31,.88);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+}
+.hdr {
+  max-width: 1280px; margin: 0 auto; padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 66px;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 32px; height: 32px;
+  background: var(--blue);
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-mark svg { width: 16px; height: 16px; }
+.logo-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 26px; letter-spacing: .04em;
+  color: var(--white);
+}
+.logo-name span { color: var(--blue); }
+
+nav { display: flex; gap: 36px; }
+nav a {
+  text-decoration: none; color: var(--dim);
+  font-size: 14px; font-weight: 500; letter-spacing: .04em;
+  text-transform: uppercase; transition: color .2s;
+}
+nav a:hover { color: var(--white); }
+
+.cart-trigger {
+  display: flex; align-items: center; gap: 10px;
+  background: none; border: 1px solid var(--line);
+  border-radius: 8px; padding: 9px 18px;
+  cursor: pointer; color: var(--dim); font-family: 'Outfit', sans-serif;
+  font-size: 14px; font-weight: 500; letter-spacing: .02em;
+  transition: border-color .2s, color .2s, background .2s;
+}
+.cart-trigger:hover { border-color: var(--blue); color: var(--white); background: rgba(26,92,255,.08); }
+.cart-trigger svg { width: 16px; height: 16px; }
+.cart-n {
+  background: var(--blue); color: #fff;
+  font-size: 11px; font-weight: 700;
+  min-width: 20px; height: 20px;
+  border-radius: 4px; display: inline-flex;
+  align-items: center; justify-content: center;
+  padding: 0 5px;
+}
+
+/* ──────── HERO ──────── */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 120px 40px 80px;
+  max-width: 1280px; margin: 0 auto;
+  gap: 80px;
+  position: relative;
+}
+.hero-noise {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* glowing blob */
+.hero::before {
+  content: '';
+  position: fixed; top: -200px; right: -200px;
+  width: 800px; height: 800px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(26,92,255,.12) 0%, transparent 65%);
+  pointer-events: none; z-index: 0;
+}
+
+.hero-left { position: relative; z-index: 1; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 500; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--blue2);
+  margin-bottom: 28px;
+  animation: fadeUp .7s ease both;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block; width: 24px; height: 1px; background: var(--blue2);
+}
+
+.hero h1 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(64px, 8vw, 108px);
+  font-weight: 800; line-height: .92;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  animation: fadeUp .7s .07s ease both;
+}
+.hero h1 .accent {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255,255,255,.25);
+}
+
+.hero-body {
+  font-size: 16px; color: var(--dim); line-height: 1.7;
+  max-width: 400px; margin-bottom: 44px;
+  animation: fadeUp .7s .14s ease both;
+}
+
+.hero-actions {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  animation: fadeUp .7s .21s ease both;
+}
+.btn-fill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--blue); color: #fff;
+  text-decoration: none; padding: 14px 28px;
+  border-radius: var(--r); font-weight: 600; font-size: 14px;
+  letter-spacing: .03em; text-transform: uppercase;
+  transition: background .2s, transform .15s;
+}
+.btn-fill:hover { background: #2a6bff; transform: translateY(-2px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--dim);
+  text-decoration: none; padding: 14px 28px;
+  border-radius: var(--r); font-weight: 500; font-size: 14px;
+  letter-spacing: .03em; text-transform: uppercase;
+  border: 1px solid var(--line);
+  transition: border-color .2s, color .2s, transform .15s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,.3); color: var(--white); transform: translateY(-2px); }
+.btn-ghost svg { width: 18px; height: 18px; fill: #25D366; flex-shrink: 0; }
+
+/* Hero right: product showcase */
+.hero-right {
+  position: relative; z-index: 1;
+  display: flex;
+  flex-direction: column; /* теперь баннеры идут вниз */
+  gap: 16px;
+  animation: fadeUp .7s .28s ease both;
+}
+.hprod {
+  background: var(--ink2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 22px 26px;
+  display: flex; align-items: center; gap: 20px;
+  transition: border-color .25s, transform .25s;
+}
+.hprod:hover { border-color: rgba(26,92,255,.4); transform: translateX(6px); }
+.hprod:nth-child(2),
+.hprod:nth-child(3) {
+  margin-left: 0;
+}
+
+.hprod-icon {
+  width: 52px; height: 52px; border-radius: 10px;
+  background: var(--ink3);
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.hprod-icon svg { width: 26px; height: 26px; stroke: var(--blue2); fill: none; stroke-width: 1.5; }
+.hprod-name { font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+.hprod-cat { font-size: 12px; color: var(--dim2); text-transform: uppercase; letter-spacing: .06em; }
+.hprod-price {
+  margin-left: auto;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 24px; letter-spacing: .02em;
+  color: var(--blue2); white-space: nowrap;
+}
+.hprod-tag {
+  background: rgba(26,92,255,.15);
+  border: 1px solid rgba(26,92,255,.3);
+  color: var(--blue2);
+  font-size: 11px; font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 4px;
+  margin-left: 16px;
+}
+
+/* ──────── STATS BAR ──────── */
+.statsbar {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--ink2);
+}
+.statsbar-in {
+  max-width: 1280px; margin: 0 auto; padding: 0 40px;
+  display: grid; grid-template-columns: repeat(4,1fr);
+}
+.sbar-item {
+  padding: 28px 0;
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+.sbar-item:last-child { border-right: none; }
+.sbar-n {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 42px; line-height: 1;
+  color: var(--white); letter-spacing: -.01em;
+}
+.sbar-n sup { font-size: 22px; color: var(--blue2); vertical-align: super; }
+.sbar-l { font-size: 13px; color: var(--dim2); margin-top: 4px; letter-spacing: .04em; text-transform: uppercase; }
+
+/* ──────── CATALOG ──────── */
+.catalog { padding: 100px 0; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+
+.sec-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--blue2);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.sec-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.sec-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(36px,5vw,58px);
+  font-weight: 800; letter-spacing: .01em;
+  text-transform: uppercase;
+  margin-bottom: 48px;
+}
+
+.filters {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 44px;
+  border-bottom: 1px solid var(--line); padding-bottom: 20px;
+}
+.filt {
+  background: none; border: none;
+  font-family: 'Outfit', sans-serif; font-size: 13px;
+  font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--dim2); cursor: pointer; padding: 8px 0;
+  position: relative; transition: color .2s;
+  outline: none;
+}
+.filt::after {
+  content: ''; position: absolute; bottom: -21px; left: 0; right: 0;
+  height: 2px; background: var(--blue);
+  transform: scaleX(0); transition: transform .2s;
+}
+.filt:hover { color: var(--dim); }
+.filt.on { color: var(--white); }
+.filt.on::after { transform: scaleX(1); }
+.filt + .filt { margin-left: 24px; }
+
+/* PRODUCT GRID */
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px,1fr));
+  gap: 2px;
+}
+.pcard {
+  background: var(--ink2);
+  border: 1px solid var(--line2);
+  padding: 0;
+  overflow: hidden;
+  transition: border-color .25s;
+  animation: fadeUp .45s ease both;
+  cursor: pointer;
+}
+.pcard:hover { border-color: var(--line); }
+.pcard:hover .pcard-img-wrap { background: var(--ink3); }
+.pcard:hover .pcard-img-inner { transform: scale(1.04); }
+
+.pcard-img-wrap {
+  aspect-ratio: 1; background: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .3s; overflow: hidden;
+  border-bottom: 1px solid var(--line2);
+  position: relative;
+}
+.pcard-img-inner {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  transition: transform .4s cubic-bezier(.4,0,.2,1);
+}
+.pcard-img-inner svg {
+  width: 72px; height: 72px;
+  stroke: rgba(255,255,255,.12); fill: none; stroke-width: 1;
+}
+.pcard-tag-float {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--blue); color: #fff;
+  font-size: 10px; font-weight: 700; letter-spacing: .1em;
+  text-transform: uppercase; padding: 4px 10px;
+  border-radius: 3px;
+}
+
+.pcard-body { padding: 22px 24px; }
+.pcard-cat {
+  font-size: 11px; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--dim2); margin-bottom: 8px;
+}
+.pcard-name {
+  font-weight: 600; font-size: 16px; margin-bottom: 8px;
+  line-height: 1.3; color: var(--white);
+}
+.pcard-desc {
+  font-size: 13px; color: var(--dim2); line-height: 1.6; margin-bottom: 22px;
+}
+.pcard-foot {
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+.pcard-price {
+  display: flex; flex-direction: column; gap: 0;
+}
+.pcard-price-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 32px; line-height: 1;
+  color: var(--white); letter-spacing: .01em;
+}
+.pcard-price-cur {
+  font-size: 12px; color: var(--dim2);
+  text-transform: uppercase; letter-spacing: .06em;
+  margin-top: 3px;
+}
+.padd {
+  background: none; border: 1px solid var(--line);
+  color: var(--dim); border-radius: 8px;
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all .2s;
+  flex-shrink: 0;
+}
+.padd svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+.padd:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* ──────── ABOUT ──────── */
+.about {
+  padding: 100px 0;
+  background: var(--ink2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.about-in {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: center;
+}
+.about-left .sec-title { margin-bottom: 36px; }
+.feats { display: flex; flex-direction: column; gap: 28px; }
+.feat {
+  display: flex; gap: 18px; align-items: flex-start;
+  padding-bottom: 28px; border-bottom: 1px solid var(--line2);
+}
+.feat:last-child { border-bottom: none; padding-bottom: 0; }
+.feat-num {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: .1em;
+  color: var(--blue2); flex-shrink: 0; padding-top: 2px;
+  width: 28px;
+}
+.feat-title { font-weight: 600; font-size: 15px; margin-bottom: 5px; }
+.feat-body { font-size: 13px; color: var(--dim2); line-height: 1.65; }
+
+/* Right side: big decorative number */
+.about-right {
+  display: flex; flex-direction: column; gap: 3px;
+}
+.big-stat {
+  padding: 36px 40px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: border-color .25s, background .25s;
+}
+.big-stat:hover { border-color: rgba(26,92,255,.35); background: rgba(26,92,255,.04); }
+.big-stat-n {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800; font-size: 64px; line-height: 1;
+  letter-spacing: -.02em; color: var(--white);
+}
+.big-stat-n span { color: var(--blue2); }
+.big-stat-l { font-size: 14px; color: var(--dim); max-width: 160px; text-align: right; line-height: 1.5; }
+
+/* ──────── CONTACT ──────── */
+.contact { padding: 100px 0; }
+.contact-head { margin-bottom: 60px; }
+.clist { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
+.ccard {
+  background: var(--ink2); border: 1px solid var(--line2);
+  padding: 40px 36px; text-decoration: none; color: var(--white);
+  transition: border-color .25s, background .25s;
+}
+.ccard:hover { border-color: var(--line); background: var(--ink3); }
+.ccard-ico {
+  width: 44px; height: 44px; border-radius: 10px;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 24px;
+}
+.ccard-ico svg { width: 20px; height: 20px; stroke: var(--blue2); fill: none; stroke-width: 1.5; }
+.ccard-lbl {
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--dim2); margin-bottom: 6px;
+}
+.ccard-val { font-weight: 600; font-size: 18px; }
+.ccard-arrow {
+  display: block; margin-top: 24px;
+  font-size: 20px; color: var(--blue2);
+  transition: transform .2s;
+}
+.ccard:hover .ccard-arrow { transform: translateX(6px); }
+
+/* ──────── FOOTER ──────── */
+footer {
+  background: var(--ink2);
+  border-top: 1px solid var(--line);
+  padding: 36px 40px;
+}
+.footer-in {
+  max-width: 1280px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-in p { font-size: 13px; color: var(--dim2); }
+
+/* ──────── CART SIDEBAR ──────── */
+.overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.6);
+  z-index: 200; opacity: 0; pointer-events: none;
+  transition: opacity .3s; backdrop-filter: blur(6px);
+}
+.overlay.on { opacity: 1; pointer-events: all; }
+.sidebar {
+  position: fixed; top: 0; right: 0; height: 100%; width: 460px; max-width: 97vw;
+  background: var(--ink2); z-index: 201;
+  transform: translateX(110%);
+  transition: transform .38s cubic-bezier(.4,0,.2,1);
+  display: flex; flex-direction: column;
+  border-left: 1px solid var(--line);
+}
+.sidebar.on { transform: translateX(0); }
+.sb-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 26px 32px; border-bottom: 1px solid var(--line);
+}
+.sb-head h3 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 22px; letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.sb-close {
+  background: none; border: 1px solid var(--line); border-radius: 6px;
+  width: 36px; height: 36px; cursor: pointer;
+  color: var(--dim); font-size: 16px; transition: all .2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.sb-close:hover { border-color: rgba(255,255,255,.25); color: var(--white); }
+.sb-items { flex: 1; overflow-y: auto; padding: 20px 32px; }
+.empty {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  height: 220px; gap: 14px; color: var(--dim2);
+}
+.empty svg { width: 40px; height: 40px; stroke: var(--line); fill: none; stroke-width: 1; }
+.empty p { font-size: 14px; }
+.citem {
+  display: flex; gap: 16px; align-items: center;
+  padding: 18px 0; border-bottom: 1px solid var(--line2);
+}
+.ci-icon {
+  width: 52px; height: 52px; background: var(--ink3);
+  border-radius: 8px; flex-shrink: 0;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+}
+.ci-icon svg { width: 24px; height: 24px; stroke: var(--dim2); fill: none; stroke-width: 1.5; }
+.ci-d { flex: 1; }
+.ci-n { font-weight: 600; font-size: 14px; margin-bottom: 3px; }
+.ci-p {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px; font-weight: 700; color: var(--blue2);
+}
+.ci-q { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.ci-q button {
+  background: var(--ink); border: 1px solid var(--line);
+  border-radius: 5px; width: 28px; height: 28px;
+  cursor: pointer; font-size: 16px; color: var(--dim);
+  transition: all .15s; display: flex; align-items: center; justify-content: center;
+}
+.ci-q button:hover { border-color: rgba(255,255,255,.2); color: var(--white); }
+.ci-q span { font-weight: 600; font-size: 14px; min-width: 20px; text-align: center; }
+.ci-del {
+  background: none; border: none; cursor: pointer;
+  color: rgba(255,80,80,.4); font-size: 14px; padding: 6px;
+  transition: color .2s; letter-spacing: .04em;
+  text-transform: uppercase; font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+}
+.ci-del:hover { color: #ff5050; }
+.sb-foot {
+  padding: 24px 32px; border-top: 1px solid var(--line);
+}
+.total-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 20px;
+}
+.total-lbl {
+  font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--dim2);
+}
+.total-val {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 42px; font-weight: 800; line-height: 1; color: var(--white);
+}
+.order-btn {
+  width: 100%; background: #1DB954;
+  color: #fff; border: none; border-radius: var(--r);
+  padding: 18px; font-family: 'Barlow Condensed', sans-serif;
+  font-size: 18px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  cursor: pointer; display: flex; align-items: center;
+  justify-content: center; gap: 10px;
+  transition: background .2s, transform .15s;
+}
+.order-btn:hover { background: #18a349; transform: translateY(-2px); }
+.order-btn svg { width: 20px; height: 20px; fill: #fff; }
+
+/* ──────── TOAST ──────── */
+.toast {
+  position: fixed; bottom: 30px; right: 30px;
+  background: var(--ink3); color: var(--white);
+  border: 1px solid var(--line);
+  padding: 14px 24px; border-radius: 8px;
+  font-size: 13px; font-weight: 500; letter-spacing: .03em;
+  z-index: 400; pointer-events: none;
+  transform: translateY(20px); opacity: 0;
+  transition: all .3s cubic-bezier(.4,0,.2,1);
+  display: flex; align-items: center; gap: 10px;
+}
+.toast::before {
+  content: '';
+  display: block; width: 6px; height: 6px;
+  background: #1DB954; border-radius: 50%; flex-shrink: 0;
+}
+.toast.on { transform: translateY(0); opacity: 1; }
+
+/* ──────── ANIMATIONS ──────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ──────── RESPONSIVE ──────── */
+@media(max-width:1024px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 120px; }
+  .about-in { grid-template-columns: 1fr; gap: 60px; }
+  .clist { grid-template-columns: 1fr; }
+  .statsbar-in { grid-template-columns: repeat(2,1fr); }
+}
+@media(max-width:640px) {
+  .hdr { padding: 0 20px; }
+  nav { display: none; }
+  .wrap { padding: 0 20px; }
+  .hero { padding: 100px 20px 60px; gap: 50px; }
+  .hero h1 { font-size: 58px; }
+  .hero-actions { flex-direction: column; }
+  .btn-fill, .btn-ghost { justify-content: center; }
+  .statsbar-in { grid-template-columns: repeat(2,1fr); padding: 0 20px; }
+  .footer-in { flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+</head>
+<body>
+<div class="hero-noise"></div>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 16 16" fill="none"><polyline points="9,1 4,9 8,9 7,15 12,7 8,7" stroke="white" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      </div>
+      <span class="logo-name">Air<span>Zap</span></span>
+    </a>
+    <nav>
+      <a href="#catalog">Каталог</a>
+      <a href="#about">О нас</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <button class="cart-trigger" id="cartBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      Корзина
+      <span class="cart-n" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Магазин в Караганде</div>
+    <h1>
+      Аксессуары<br/>
+      для<br/>
+      <span class="accent">телефона</span>
+    </h1>
+    <p class="hero-body">Наушники, зарядки, кабели, чехлы и многое другое. Лучшее качество и быстрая доставка по всему городу.</p>
+    <div class="hero-actions">
+      <a href="#catalog" class="btn-fill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Смотреть каталог
+      </a>
+      <a href="http://wa.me/77080100367" target="_blank" class="btn-ghost">
+        <svg viewBox="0 0 24 24" fill="#25D366" width="18" height="18"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L0 24l6.335-1.611A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.371l-.356-.213-3.759.956.999-3.651-.233-.374A9.818 9.818 0 1112 21.818z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hprod">
+      <div class="hprod-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg>
+      </div>
+      <div>
+        <div class="hprod-name">AirPods Pro 2</div>
+        <div class="hprod-cat">Наушники</div>
+      </div>
+      <div class="hprod-price">11 500 ₸</div>
+      <span class="hprod-tag">Хит</span>
+    </div>
+    <div class="hprod">
+      <div class="hprod-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/><path d="M9 21v-6a2 2 0 012-2h2a2 2 0 012 2v6"/></svg>
+      </div>
+      <div>
+        <div class="hprod-name">Зарядка 65W GaN</div>
+        <div class="hprod-cat">Зарядные устройства</div>
+      </div>
+      <div class="hprod-price">8 500 ₸</div>
+      <span class="hprod-tag">Топ</span>
+    </div>
+    <div class="hprod">
+      <div class="hprod-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+      </div>
+      <div>
+        <div class="hprod-name">Power Bank 20000</div>
+        <div class="hprod-cat">Аккумуляторы</div>
+      </div>
+      <div class="hprod-price">15 500 ₸</div>
+      <span class="hprod-tag">Новинка</span>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="statsbar">
+  <div class="statsbar-in">
+    <div class="sbar-item">
+      <div class="sbar-n">500<sup>+</sup></div>
+      <div class="sbar-l">Довольных клиентов</div>
+    </div>
+    <div class="sbar-item">
+      <div class="sbar-n">150<sup>+</sup></div>
+      <div class="sbar-l">Товаров в наличии</div>
+    </div>
+    <div class="sbar-item">
+      <div class="sbar-n">2</div>
+      <div class="sbar-l">Года на рынке</div>
+    </div>
+    <div class="sbar-item">
+      <div class="sbar-n">4.9<sup>★</sup></div>
+      <div class="sbar-l">Рейтинг в Instagram</div>
+    </div>
+  </div>
+</div>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalog">
+  <div class="wrap">
+    <div class="sec-label">Каталог</div>
+    <div class="sec-title">Все товары</div>
+    <div class="filters">
+      <button class="filt on" data-cat="all">Все</button>
+      <button class="filt" data-cat="headphones">Наушники</button>
+      <button class="filt" data-cat="chargers">Зарядки</button>
+      <button class="filt" data-cat="cables">Кабели</button>
+      <button class="filt" data-cat="cases">Чехлы</button>
+      <button class="filt" data-cat="other">Прочее</button>
+    </div>
+    <div class="pgrid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-in">
+    <div class="about-left">
+      <div class="sec-label">О нас</div>
+      <div class="sec-title">Почему AirZap</div>
+      <div class="feats">
+        <div class="feat">
+          <div class="feat-num">01</div>
+          <div>
+            <div class="feat-title">Лучшее качество товары</div>
+            <div class="feat-body">Только премиальные аксессуары от проверенных поставщиков.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-num">02</div>
+          <div>
+            <div class="feat-title">Быстрая доставка</div>
+            <div class="feat-body">По всему городу.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-num">03</div>
+          <div>
+            <div class="feat-title">Поддержка 24/7</div>
+            <div class="feat-body">Всегда на связи в WhatsApp и Instagram. Отвечаем быстро.</div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-num">04</div>
+          <div>
+            <div class="feat-title">Гарантия и возврат</div>
+            <div class="feat-body">14 дней на возврат, если товар не работает. Без вопросов.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="big-stat">
+        <div class="big-stat-n">500<span>+</span></div>
+        <div class="big-stat-l">Клиентов по Караганде</div>
+      </div>
+      <div class="big-stat">
+        <div class="big-stat-n">2<span>yr</span></div>
+        <div class="big-stat-l">Работаем на рынке</div>
+      </div>
+      <div class="big-stat">
+        <div class="big-stat-n">4.9<span>★</span></div>
+        <div class="big-stat-l">Средняя оценка покупателей</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-head">
+      <div class="sec-label">Контакты</div>
+      <div class="sec-title">Свяжитесь с нами</div>
+    </div>
+    <div class="clist">
+      <a href="https://www.instagram.com/airzap_krg?igsh=MWk5N3M5dDFxeGc1ZQ%3D%3D&utm_source=qr" target="_blank" class="ccard">
+        <div class="ccard-ico">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>
+        <div class="ccard-lbl">Instagram</div>
+        <div class="ccard-val">@airzap_krg</div>
+        <span class="ccard-arrow">→</span>
+      </a>
+      <a href="https://wa.me/77080100367" target="_blank" class="ccard">
+        <div class="ccard-ico">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+        </div>
+        <div class="ccard-lbl">WhatsApp</div>
+        <div class="ccard-val">+7 (708) 010-03-67</div>
+        <span class="ccard-arrow">→</span>
+      </a>
+      <div class="ccard">
+        <div class="ccard-ico">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="ccard-lbl">Адрес</div>
+        <div class="ccard-val">Казахстан, Караганда, ул.Бухар-Жырау 70</div>
+        <span class="ccard-arrow" style="opacity:0">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-in">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 16 16" fill="none"><polyline points="9,1 4,9 8,9 7,15 12,7 8,7" stroke="white" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      </div>
+      <span class="logo-name">Air<span>Zap</span></span>
+    </a>
+    <p>© 2025 AirZap. Все права защищены. Аксессуары для телефонов, Караганда.</p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="overlay" id="overlay"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sb-head">
+    <h3>Корзина</h3>
+    <button class="sb-close" id="cartClose">✕</button>
+  </div>
+  <div class="sb-items" id="cartItems">
+    <div class="empty">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <p>Корзина пустая</p>
+    </div>
+  </div>
+  <div class="sb-foot" id="cartFoot" style="display:none">
+    <div class="total-row">
+      <span class="total-lbl">Итого к оплате</span>
+      <span class="total-val" id="cartTotal">0 ₸</span>
+    </div>
+    <button class="order-btn" id="orderBtn">
+      <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.852L0 24l6.335-1.611A11.942 11.942 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.006-1.371l-.356-.213-3.759.956.999-3.651-.233-.374A9.818 9.818 0 1112 21.818z"/></svg>
+      Заказать через WhatsApp
+    </button>
+  </div>
+</aside>
+
+<div class="toast" id="toast">Товар добавлен в корзину</div>
+
+<script>
+const WA = "77080100367"; // ← замените на свой номер
+
+// SVG иконки для категорий
+const icons = {
+  headphones: `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg>`,
+  chargers:   `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  cables:     `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><path d="M4 9h1v1H4c-1.5 0-3-1.5-3-3s1.5-3 3-3h1v1"/><path d="M20 9h-1V8h1c1.5 0 3-1.5 3-3s-1.5-3-3-3h-1v1"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="7" y1="8" x2="7" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/></svg>`,
+  cases:      `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
+  other:      `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>`,
+};
+
+const products = [
+  { id:1,  cat:"headphones", name:"AirPods Pro 2",             desc:"Активное шумоподавление, Spatial Audio, до 30 ч работы",  price:12500, tag:"Хит" },
+  { id:2,  cat:"headphones", name:"Samsung Galaxy Buds2 Pro",  desc:"ANC, 360 Audio, IP57, 8 ч воспроизведения",             price:10500, tag:"" },
+  { id:3,  cat:"headphones", name:"JBL Tune 510BT",            desc:"Накладные, Bluetooth 5.0, до 40 ч работы",              price:11500, tag:"Выгодно" },
+  { id:4,  cat:"headphones", name:"Xiaomi Redmi Buds 4",       desc:"TWS, до 30 ч с кейсом, IP54",                           price:8500,  tag:"Новинка" },
+  { id:5,  cat:"chargers",   name:"Зарядка 65W GaN",           desc:"USB-C + USB-A, для телефона и ноутбука",                price:5000,  tag:"Топ" },
+  { id:6,  cat:"chargers",   name:"MagSafe 15W",               desc:"Беспроводная зарядка для iPhone 12–15",                 price:5000, tag:"Хит" },
+  { id:7,  cat:"chargers",   name:"Беспроводная 15W Qi",       desc:"Совместима с iPhone и Android",                         price:4000,  tag:"" },
+  { id:8,  cat:"chargers",   name:"Сетевой адаптер 20W PD",   desc:"Power Delivery, для iPhone и Samsung",                  price:3200,  tag:"Выгодно" },
+  { id:9,  cat:"cables",     name:"Кабель USB-C 100W",         desc:"Нейлоновая оплётка, 1.5 м, E-Marker",                  price:3300,  tag:"" },
+  { id:10, cat:"cables",     name:"Lightning кабель 1 м",      desc:"Для iPhone и iPad, металлические разъёмы",              price:2500,  tag:"" },
+  { id:11, cat:"cables",     name:"Кабель 3-в-1",              desc:"Lightning + USB-C + Micro-USB, 1.2 м",                  price:5500,  tag:"Новинка" },
+  { id:12, cat:"cases",      name:"Clear Case MagSafe",        desc:"Прозрачный, антижёлтый, для iPhone 15",                 price:1500,  tag:"Хит" },
+  { id:13, cat:"cases",      name:"Armor Case Samsung S24",    desc:"Противоударный, MIL-SPEC защита",                       price:5800,  tag:"" },
+  { id:14, cat:"cases",      name:"Силиконовый чехол iPhone",  desc:"Премиум силикон, все модели iPhone 13–15",              price:3200,  tag:"Выгодно" },
+  { id:15, cat:"other",      name:"Power Bank 20000 mAh",      desc:"2× USB-A + USB-C, 65W быстрая зарядка",                price:15500, tag:"Топ" },
+  { id:16, cat:"other",      name:"Игровой контроллер",        desc:"Bluetooth, телескопический, для смартфона",             price:9200,  tag:"Новинка" },
+  { id:17, cat:"other",      name:"Алюминиевая подставка",     desc:"Регулируемый угол, 360°, для телефона и планшета",      price:2000,  tag:"" },
+];
+
+let cart = [];
+const fmt = n => n.toLocaleString("ru-KZ") + " ₸";
+const getIcon = cat => icons[cat] || icons.other;
+
+function render(cat = "all") {
+  const g = document.getElementById("grid");
+  const list = cat === "all" ? products : products.filter(p => p.cat === cat);
+  g.innerHTML = list.map((p, i) => `
+    <div class="pcard" style="animation-delay:${i*.04}s">
+      <div class="pcard-img-wrap">
+        <div class="pcard-img-inner" style="stroke:rgba(255,255,255,.14)">${getIcon(p.cat)}</div>
+        ${p.tag ? `<div class="pcard-tag-float">${p.tag}</div>` : ""}
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">${catLabel(p.cat)}</div>
+        <div class="pcard-name">${p.name}</div>
+        <div class="pcard-desc">${p.desc}</div>
+        <div class="pcard-foot">
+          <div class="pcard-price">
+            <div class="pcard-price-val">${p.price.toLocaleString("ru-KZ")}</div>
+            <div class="pcard-price-cur">Тенге (₸)</div>
+          </div>
+          <button class="padd" onclick="add(${p.id})" title="В корзину">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function catLabel(c) {
+  return {headphones:"Наушники",chargers:"Зарядки",cables:"Кабели",cases:"Чехлы",other:"Прочее"}[c] || c;
+}
+
+document.querySelectorAll(".filt").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".filt").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    render(b.dataset.cat);
+  });
+});
+
+function add(id) {
+  const p = products.find(x => x.id === id);
+  const ex = cart.find(x => x.id === id);
+  ex ? ex.qty++ : cart.push({...p, qty:1});
+  updateCart();
+  showToast();
+}
+function chQty(id, d) {
+  const it = cart.find(x => x.id === id);
+  if (!it) return;
+  it.qty += d;
+  if (it.qty <= 0) cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+function del(id) { cart = cart.filter(x => x.id !== id); updateCart(); }
+
+function updateCart() {
+  const count = cart.reduce((s,i) => s+i.qty, 0);
+  const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartTotal").textContent = fmt(total);
+  const el = document.getElementById("cartItems");
+  const ft = document.getElementById("cartFoot");
+  if (!cart.length) {
+    el.innerHTML = `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><p>Корзина пустая</p></div>`;
+    ft.style.display = "none";
+  } else {
+    el.innerHTML = cart.map(it => `
+      <div class="citem">
+        <div class="ci-icon" style="stroke:rgba(255,255,255,.35)">${getIcon(it.cat)}</div>
+        <div class="ci-d">
+          <div class="ci-n">${it.name}</div>
+          <div class="ci-p">${fmt(it.price)}</div>
+          <div class="ci-q">
+            <button onclick="chQty(${it.id},-1)">−</button>
+            <span>${it.qty}</span>
+            <button onclick="chQty(${it.id},+1)">+</button>
+          </div>
+        </div>
+        <button class="ci-del" onclick="del(${it.id})">Удалить</button>
+      </div>
+    `).join("");
+    ft.style.display = "block";
+  }
+}
+
+function openCart()  { document.getElementById("sidebar").classList.add("on"); document.getElementById("overlay").classList.add("on"); document.body.style.overflow="hidden"; }
+function closeCart() { document.getElementById("sidebar").classList.remove("on"); document.getElementById("overlay").classList.remove("on"); document.body.style.overflow=""; }
+
+document.getElementById("cartBtn").addEventListener("click", openCart);
+document.getElementById("cartClose").addEventListener("click", closeCart);
+document.getElementById("overlay").addEventListener("click", closeCart);
+
+document.getElementById("orderBtn").addEventListener("click", () => {
+  if (!cart.length) return;
+  const lines = cart.map(i => `• ${i.name} x${i.qty} = ${fmt(i.price*i.qty)}`).join("%0A");
+  const total = cart.reduce((s,i) => s+i.price*i.qty, 0);
+  const msg = `Здравствуйте! Хочу сделать заказ с сайта AirZap.%0A%0A${lines}%0A%0AИтого: ${fmt(total)}%0A%0AПрошу уточнить детали доставки.`;
+  window.open(`https://wa.me/77080100367?text=${msg}`, "_blank");
+});
+
+let tt;
+function showToast() {
+  const t = document.getElementById("toast");
+  t.classList.add("on");
+  clearTimeout(tt);
+  tt = setTimeout(() => t.classList.remove("on"), 2200);
+}
+
+render();
+</script>
+</body>
+</html>
